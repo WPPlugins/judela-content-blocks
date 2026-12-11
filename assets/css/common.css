@@ -1,0 +1,72 @@
+/**
+ * Missing Blocks — jetons communs à tous les blocs (chargés une seule fois).
+ * Surchargez ces variables dans votre thème pour adapter les couleurs.
+ */
+.mb-accent--royal {
+	--mb-accent: #2b4bee;
+	--mb-accent-soft: #eef1ff;
+	--mb-accent-grad: linear-gradient(135deg, #2b4bee 0%, #6d5bff 100%);
+}
+
+.mb-accent--violet {
+	--mb-accent: #7c3aed;
+	--mb-accent-soft: #f3edff;
+	--mb-accent-grad: linear-gradient(135deg, #6d5bff 0%, #a855f7 100%);
+}
+
+.mb-accent--ocean {
+	--mb-accent: #0891b2;
+	--mb-accent-soft: #e6f8fc;
+	--mb-accent-grad: linear-gradient(135deg, #2b4bee 0%, #22d3ee 100%);
+}
+
+.mb-accent--sunset {
+	--mb-accent: #e8590c;
+	--mb-accent-soft: #fff1e8;
+	--mb-accent-grad: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+}
+
+.mb-accent--mono {
+	--mb-accent: #0f172a;
+	--mb-accent-soft: #f1f5f9;
+	--mb-accent-grad: linear-gradient(135deg, #0f172a 0%, #475569 100%);
+}
+
+.mb-visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@keyframes mb-fade-up {
+
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	@keyframes mb-fade-up {
+
+		from {
+			opacity: 1;
+		}
+
+		to {
+			opacity: 1;
+		}
+	}
+}

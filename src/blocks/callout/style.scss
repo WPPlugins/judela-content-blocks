@@ -1,0 +1,151 @@
+/**
+ * Encadré — styles front + éditeur.
+ *
+ * Chaque type fournit trois couleurs :
+ *   --mb-c        couleur vive (bordures, icône) ;
+ *   --mb-c-soft   fond clair ;
+ *   --mb-c-strong teinte foncée (titre, fond du style « plein ») : contraste AA
+ *                 sur --mb-c-soft comme avec du texte blanc.
+ * Surchargez-les dans votre thème pour adapter la palette.
+ */
+
+.mb-callout {
+	--mb-c: #2563eb;
+	--mb-c-soft: #eff6ff;
+	--mb-c-strong: #1e40af;
+	--mb-callout-ink: #1e293b;
+
+	display: flex;
+	box-sizing: border-box;
+	gap: 0.875rem;
+	align-items: flex-start;
+	padding: 1rem 1.25rem;
+	border-radius: 12px;
+	line-height: 1.6;
+
+	&.mb-callout--tip {
+		--mb-c: #7c3aed;
+		--mb-c-soft: #f5f3ff;
+		--mb-c-strong: #5b21b6;
+	}
+
+	&.mb-callout--success {
+		--mb-c: #16a34a;
+		--mb-c-soft: #f0fdf4;
+		--mb-c-strong: #166534;
+	}
+
+	&.mb-callout--warning {
+		--mb-c: #f59e0b;
+		--mb-c-soft: #fffbeb;
+		--mb-c-strong: #92400e;
+	}
+
+	&.mb-callout--danger {
+		--mb-c: #e11d48;
+		--mb-c-soft: #fff1f2;
+		--mb-c-strong: #9f1239;
+	}
+
+	// Note : suit la couleur d'accent choisie (jetons communs mb-accent--*).
+	&.mb-callout--note {
+		--mb-c: var(--mb-accent);
+		--mb-c-soft: var(--mb-accent-soft);
+		--mb-c-strong: color-mix(in srgb, var(--mb-accent) 72%, #000);
+	}
+
+	/* Styles */
+
+	&.mb-callout--soft {
+		background: var(--mb-c-soft);
+		box-shadow: inset 4px 0 0 var(--mb-c);
+		color: var(--mb-callout-ink);
+	}
+
+	&.mb-callout--outline {
+		border: 1.5px solid color-mix(in srgb, var(--mb-c) 45%, transparent);
+	}
+
+	&.mb-callout--solid {
+		background: var(--mb-c-strong);
+		color: #fff;
+
+		.mb-callout__title,
+		.mb-callout__icon,
+		a {
+			color: inherit;
+		}
+	}
+
+	&.mb-callout--minimal {
+		padding: 0.25rem 0 0.25rem 1.125rem;
+		border-left: 3px solid var(--mb-c);
+		border-radius: 0;
+	}
+}
+
+.mb-callout__icon {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	// Aligné sur la première ligne du titre.
+	margin-top: calc((1.6em - 1.5rem) / 2);
+	color: var(--mb-c-strong);
+
+	svg {
+		width: 100%;
+		height: 100%;
+		stroke-width: 2;
+	}
+
+	.mb-callout--outline &,
+	.mb-callout--minimal & {
+		color: var(--mb-c);
+	}
+
+	// Jaune trop clair sur fond blanc : on garde la teinte foncée.
+	.mb-callout--warning.mb-callout--outline &,
+	.mb-callout--warning.mb-callout--minimal & {
+		color: var(--mb-c-strong);
+	}
+}
+
+.mb-callout__body {
+	flex: 1;
+	min-width: 0;
+}
+
+.mb-callout__title {
+	margin: 0 0 0.25rem;
+	color: var(--mb-c-strong);
+	font-weight: 700;
+	line-height: 1.6;
+
+	.mb-callout--outline &,
+	.mb-callout--minimal & {
+		color: inherit;
+	}
+}
+
+.mb-callout__content {
+
+	> * {
+		margin-top: 0.5em;
+		margin-bottom: 0.5em;
+	}
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+
+	ul,
+	ol {
+		padding-left: 1.25em;
+	}
+}

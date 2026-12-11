@@ -1,0 +1,112 @@
+/**
+ * Chiffres clés — styles front + éditeur.
+ */
+
+.mb-stats {
+	--mb-ink: #0f172a;
+	--mb-muted: #4b5675;
+
+	box-sizing: border-box;
+	color: var(--mb-ink);
+	text-align: center;
+
+	&.is-left {
+		text-align: left;
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+.mb-stats__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+	gap: clamp(1rem, 3vw, 2rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	@media (min-width: 900px) {
+		grid-template-columns: repeat(var(--mb-cols, 4), minmax(0, 1fr));
+	}
+}
+
+.mb-stats__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.35rem;
+	margin: 0;
+
+	.is-left & {
+		align-items: flex-start;
+	}
+}
+
+.mb-stats--cards .mb-stats__item {
+	padding: clamp(1.25rem, 3vw, 1.75rem) 1.25rem;
+	border: 1px solid #e6e9f5;
+	border-radius: 20px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgb(15 23 42 / 4%), 0 12px 32px -12px rgb(15 23 42 / 14%);
+}
+
+// Séparateurs verticaux entre les chiffres (grand écran).
+@media (min-width: 900px) {
+
+	.mb-stats--divided .mb-stats__item + .mb-stats__item {
+		border-left: 1px solid color-mix(in srgb, var(--mb-accent) 18%, transparent);
+	}
+}
+
+.mb-stats__icon {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	margin-bottom: 0.4rem;
+	border-radius: 14px;
+	background: var(--mb-accent-soft);
+	color: var(--mb-accent);
+
+	svg {
+		width: 24px;
+		height: 24px;
+	}
+}
+
+.mb-stats__value {
+	margin: 0;
+	color: var(--mb-accent);
+	font-size: clamp(2.25rem, 5vw, 3.25rem);
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+
+	.has-gradient-numbers & > span[aria-hidden] {
+		background: var(--mb-accent-grad);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+}
+
+.mb-stats__num {
+	display: inline-block;
+}
+
+.mb-stats__affix {
+	font-size: 0.6em;
+	letter-spacing: 0;
+}
+
+.mb-stats__label {
+	margin: 0;
+	color: var(--mb-muted);
+	font-size: 0.98rem;
+	line-height: 1.45;
+}

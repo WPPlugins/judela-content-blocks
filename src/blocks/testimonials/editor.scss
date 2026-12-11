@@ -1,0 +1,36 @@
+.mb-testi .mb-testi__quote::before {
+	pointer-events: none;
+}
+
+.mb-testi__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	padding-top: 0.75rem;
+	border-top: 1px dashed #dfe3f0;
+}
+
+.mb-testi__tools select {
+	min-height: 30px;
+	font-size: 12px;
+}
+
+.mb-testi__add {
+	margin-top: 1rem;
+}
+
+.mb-testi__star-btn {
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.mb-testi .mb-testi__avatar-btn {
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+}

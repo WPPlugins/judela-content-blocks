@@ -1,0 +1,86 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "missing-blocks/smart-faq",
+  "version": "0.2.0",
+  "title": "Smart FAQ",
+  "category": "missing-blocks",
+  "description": "Accordion FAQ with instant search, category filters, deep links and structured data.",
+  "keywords": [
+    "faq",
+    "questions",
+    "accordion",
+    "search",
+    "schema"
+  ],
+  "textdomain": "judela-content-blocks",
+  "attributes": {
+    "showSearch": {
+      "type": "boolean",
+      "default": true
+    },
+    "searchPlaceholder": {
+      "type": "string"
+    },
+    "showFilters": {
+      "type": "boolean",
+      "default": true
+    },
+    "allLabel": {
+      "type": "string"
+    },
+    "singleOpen": {
+      "type": "boolean",
+      "default": false
+    },
+    "openFirst": {
+      "type": "boolean",
+      "default": false
+    },
+    "schema": {
+      "type": "boolean",
+      "default": true
+    },
+    "emptyText": {
+      "type": "string"
+    },
+    "style": {
+      "type": "string",
+      "default": "cards",
+      "enum": [
+        "cards",
+        "minimal"
+      ]
+    },
+    "accent": {
+      "type": "string",
+      "default": "royal",
+      "enum": [
+        "royal",
+        "violet",
+        "ocean",
+        "sunset",
+        "mono"
+      ]
+    }
+  },
+  "supports": {
+    "align": [
+      "wide"
+    ],
+    "anchor": true,
+    "html": false,
+    "interactivity": true,
+    "spacing": {
+      "margin": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": [
+    "missing-blocks-common",
+    "file:./style-index.css"
+  ],
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "missing-blocks/testimonials",
+	"version": "0.3.0",
+	"title": "Testimonials",
+	"category": "missing-blocks",
+	"description": "Customer reviews in a grid or a lightweight carousel: quote, star rating, photo or initials, name and role.",
+	"keywords": [ "reviews", "testimonial", "quote", "rating", "stars", "social proof", "carousel" ],
+	"textdomain": "judela-content-blocks",
+	"attributes": {
+		"items": { "type": "array", "default": [], "items": { "type": "object" } },
+		"layout": { "type": "string", "default": "grid", "enum": [ "grid", "carousel" ] },
+		"columns": { "type": "number", "default": 3 },
+		"variant": { "type": "string", "default": "card", "enum": [ "card", "bubble", "minimal" ] },
+		"showRating": { "type": "boolean", "default": true },
+		"showQuoteMark": { "type": "boolean", "default": true },
+		"accent": { "type": "string", "default": "royal", "enum": [ "royal", "violet", "ocean", "sunset", "mono" ] }
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"html": false,
+		"spacing": { "margin": true, "padding": true }
+	},
+	"example": {
+		"attributes": {
+			"columns": 2,
+			"items": [
+				{ "quote": "Our pricing page finally looks the way we wanted, without a page builder.", "name": "Claire Martin", "role": "Founder, Lumea", "rating": 5 },
+				{ "quote": "Set up in ten minutes, and the site is still just as fast.", "name": "Hugo Petit", "role": "Freelance developer", "rating": 5 }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [ "missing-blocks-common", "file:./style-index.css" ],
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

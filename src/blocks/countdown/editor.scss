@@ -1,0 +1,18 @@
+/**
+ * Compte à rebours — éditeur uniquement.
+ */
+
+.mb-countdown__label[data-rich-text-placeholder]::after {
+	opacity: 0.55;
+}
+
+.mb-countdown.is-expired .mb-countdown__units {
+	opacity: 0.45;
+}
+
+.mb-countdown__editor-note {
+	margin: 0.75rem 0 0;
+	color: #475569;
+	font-size: 0.8125rem;
+	font-style: italic;
+}

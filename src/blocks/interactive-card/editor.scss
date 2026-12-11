@@ -1,0 +1,48 @@
+/**
+ * Interactive Card — ajustements dans l'éditeur uniquement.
+ */
+
+// Dans l'éditeur, pas de survol qui déplace la carte pendant l'édition.
+.editor-styles-wrapper .mb-card.mb-hover--lift:hover,
+.editor-styles-wrapper .mb-card.mb-hover--lift:focus-within {
+	transform: none;
+}
+
+// Le flip ne pivote qu'avec le bouton de la barre d'outils.
+.editor-styles-wrapper .mb-card--flip:hover .mb-card__flip,
+.editor-styles-wrapper .mb-card--flip:focus-within .mb-card__flip {
+	transform: none;
+}
+
+.editor-styles-wrapper .mb-card--flip.is-flipped .mb-card__flip {
+	transform: rotateY(180deg);
+}
+
+// Overlay : texte toujours visible pendant l'édition.
+.editor-styles-wrapper .mb-card--overlay .mb-card__text {
+	max-height: none;
+	opacity: 1;
+}
+
+.mb-card__more--editor {
+	margin-top: 0.6rem;
+}
+
+.mb-card .mb-card__media-placeholder {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+	min-height: 140px;
+	color: #fff;
+	font-size: 13px;
+	opacity: 0.85;
+}
+
+.mb-card-inspector__media img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-bottom: 8px;
+	border-radius: 6px;
+}

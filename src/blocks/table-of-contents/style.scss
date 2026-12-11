@@ -1,0 +1,142 @@
+/**
+ * Sommaire — styles front + éditeur.
+ */
+
+.mb-toc {
+	--mb-ink: #0f172a;
+	--mb-muted: #4b5675;
+
+	box-sizing: border-box;
+	padding: 1.25rem 1.5rem;
+	border: 1px solid color-mix(in srgb, var(--mb-accent) 18%, transparent);
+	border-radius: 18px;
+	background: linear-gradient(180deg, var(--mb-accent-soft) 0%, #fff 100%);
+	color: var(--mb-ink);
+	font-size: 0.95rem;
+	line-height: 1.45;
+
+	&.is-sticky {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + 96px);
+		max-height: calc(100vh - 128px);
+		overflow-y: auto;
+	}
+}
+
+.mb-toc__head {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-weight: 700;
+	list-style: none;
+	cursor: default;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+}
+
+summary.mb-toc__head {
+	cursor: pointer;
+	border-radius: 8px;
+
+	&:focus-visible {
+		outline: 2px solid var(--mb-accent);
+		outline-offset: 4px;
+	}
+}
+
+.mb-toc__title {
+	font-size: 1.05rem;
+}
+
+.mb-toc__count {
+	min-width: 1.6em;
+	padding: 0.1em 0.5em;
+	border-radius: 99px;
+	background: var(--mb-accent-grad);
+	color: #fff;
+	font-size: 0.75rem;
+	text-align: center;
+}
+
+.mb-toc__chevron {
+	width: 20px;
+	height: 20px;
+	margin-left: auto;
+	color: var(--mb-accent);
+	transition: transform 0.2s ease;
+
+	.mb-toc__details[open] & {
+		transform: rotate(180deg);
+	}
+}
+
+.mb-toc__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: mb-toc;
+
+	.mb-toc__head + &,
+	.mb-toc__details > & {
+		margin-top: 0.9rem;
+		padding-top: 0.9rem;
+		border-top: 1px solid color-mix(in srgb, var(--mb-accent) 14%, transparent);
+	}
+
+	.mb-toc__list {
+		margin: 0.15rem 0 0.35rem 1.1rem;
+		padding-left: 0.75rem;
+		border-left: 1px solid color-mix(in srgb, var(--mb-accent) 16%, transparent);
+	}
+}
+
+.mb-toc__item {
+	margin: 0;
+	counter-increment: mb-toc;
+}
+
+.mb-toc__link {
+	display: block;
+	position: relative;
+	padding: 0.3rem 0.6rem;
+	border-radius: 8px;
+	color: var(--mb-muted);
+	text-decoration: none;
+
+	.is-numbered &::before {
+		content: counters(mb-toc, ".") ". ";
+		color: var(--mb-accent);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&:hover {
+		background: color-mix(in srgb, var(--mb-accent) 8%, transparent);
+		color: var(--mb-ink);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--mb-accent);
+		outline-offset: 1px;
+	}
+
+	&[aria-current] {
+		background: color-mix(in srgb, var(--mb-accent) 12%, transparent);
+		color: var(--mb-accent);
+		font-weight: 600;
+	}
+}
+
+// Les titres ciblés ne passent pas sous un en-tête fixe.
+:where(h2, h3, h4, h5, h6)[id] {
+	scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 0px) + 96px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	html:has(.mb-toc) {
+		scroll-behavior: smooth;
+	}
+}

@@ -1,0 +1,240 @@
+/**
+ * Smart FAQ + Question — styles front + éditeur.
+ */
+
+.mb-faq {
+	--mb-ink: #0f172a;
+	--mb-muted: #4b5675;
+	--mb-line: #e3e8fb;
+	--mb-surface: #fff;
+	--mb-soft: #f6f8ff;
+
+	display: grid;
+	gap: 1.25rem;
+	color: var(--mb-ink);
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+/* ---------- Recherche + filtres ---------- */
+.mb-faq__tools {
+	display: grid;
+	gap: 0.9rem;
+}
+
+.mb-faq__search {
+	position: relative;
+
+	svg {
+		position: absolute;
+		top: 50%;
+		left: 1.1rem;
+		width: 20px;
+		height: 20px;
+		color: var(--mb-muted);
+		transform: translateY(-50%);
+		pointer-events: none;
+	}
+
+	input {
+		width: 100%;
+		margin: 0;
+		padding: 0.95rem 1.2rem 0.95rem 3.1rem;
+		border: 1px solid var(--mb-line);
+		border-radius: 999px;
+		background: var(--mb-surface);
+		color: var(--mb-ink);
+		font: inherit;
+		font-size: 1rem;
+		box-shadow: 0 1px 2px rgba(11, 20, 64, 0.04);
+		transition: border-color 0.25s, box-shadow 0.25s;
+
+		&::placeholder {
+			color: var(--mb-muted);
+			opacity: 0.8;
+		}
+
+		&:focus {
+			border-color: var(--mb-accent);
+			outline: none;
+			box-shadow: 0 0 0 4px var(--mb-accent-soft);
+		}
+	}
+}
+
+.mb-faq__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.mb-faq__filter {
+	padding: 0.45rem 1rem;
+	border: 1px solid var(--mb-line);
+	border-radius: 999px;
+	background: var(--mb-surface);
+	color: var(--mb-muted);
+	font: inherit;
+	font-size: 0.88rem;
+	font-weight: 650;
+	cursor: pointer;
+	transition: background 0.25s, color 0.25s, border-color 0.25s;
+
+	&:hover {
+		border-color: var(--mb-accent);
+		color: var(--mb-accent);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--mb-accent);
+		outline-offset: 2px;
+	}
+
+	&[aria-pressed="true"] {
+		border-color: transparent;
+		background: var(--mb-accent-grad);
+		color: #fff;
+	}
+}
+
+/* ---------- Questions ---------- */
+.mb-faq__list {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.mb-faq__item {
+	margin: 0;
+	border: 1px solid var(--mb-line);
+	border-radius: 18px;
+	background: var(--mb-surface);
+	transition: border-color 0.3s, box-shadow 0.3s;
+
+	&[hidden] {
+		display: none;
+	}
+
+	&[open] {
+		border-color: color-mix(in srgb, var(--mb-accent) 35%, transparent);
+		box-shadow: 0 1px 2px rgba(11, 20, 64, 0.05), 0 14px 34px -20px rgba(11, 20, 64, 0.35);
+	}
+
+	&:target {
+		scroll-margin-top: 120px;
+	}
+}
+
+.mb-faq__q {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.1rem 1.35rem;
+	font-size: 1.02rem;
+	font-weight: 700;
+	line-height: 1.4;
+	list-style: none;
+	cursor: pointer;
+	border-radius: 18px;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--mb-accent);
+		outline-offset: 2px;
+	}
+}
+
+.mb-faq__icon {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--mb-accent-soft);
+	color: var(--mb-accent);
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s, color 0.3s;
+
+	svg {
+		width: 16px;
+		height: 16px;
+	}
+}
+
+.mb-faq__item[open] .mb-faq__icon {
+	background: var(--mb-accent-grad);
+	color: #fff;
+	transform: rotate(45deg);
+}
+
+.mb-faq__a {
+	padding: 0 1.35rem 1.25rem;
+	color: var(--mb-muted);
+	line-height: 1.65;
+	animation: mb-fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+
+	a {
+		color: var(--mb-accent);
+	}
+}
+
+.mb-faq__empty {
+	margin: 0;
+	padding: 1.5rem;
+	border: 1px dashed var(--mb-line);
+	border-radius: 18px;
+	color: var(--mb-muted);
+	text-align: center;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+/* ---------- Variante minimale ---------- */
+.mb-faq--minimal {
+
+	.mb-faq__list {
+		gap: 0;
+	}
+
+	.mb-faq__item {
+		border-width: 0 0 1px;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+
+		&[open] {
+			box-shadow: none;
+		}
+	}
+
+	.mb-faq__q,
+	.mb-faq__a {
+		padding-inline: 0.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mb-faq__icon,
+	.mb-faq__a {
+		transition: none;
+		animation: none;
+	}
+}

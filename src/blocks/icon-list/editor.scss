@@ -1,0 +1,61 @@
+.mb-ilist__item {
+	position: relative;
+}
+
+.mb-ilist__item .mb-ilist__text {
+	flex: 1;
+}
+
+.mb-ilist__icon-btn {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.mb-ilist__item-tools {
+	display: none;
+	flex: 0 0 auto;
+	gap: 0;
+
+	.mb-ilist__item:hover &,
+	.mb-ilist__item:focus-within & {
+		display: flex;
+	}
+}
+
+.mb-ilist__add-row {
+	grid-column: 1 / -1;
+	list-style: none;
+}
+
+.mb-ilist-picker {
+	display: grid;
+	grid-template-columns: repeat(4, 36px);
+	gap: 4px;
+	padding: 8px;
+
+	button {
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: 1px solid #e0e0e0;
+		border-radius: 6px;
+		background: #fff;
+		color: #1e1e1e;
+		cursor: pointer;
+
+		&.is-selected {
+			border-color: var(--wp-admin-theme-color, #2b4bee);
+			box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2b4bee);
+		}
+	}
+
+	svg {
+		width: 20px;
+		height: 20px;
+	}
+}

@@ -1,0 +1,261 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "missing-blocks/interactive-card",
+	"version": "0.1.0",
+	"title": "Interactive Card",
+	"category": "missing-blocks",
+	"description": "Interactive content card: classic, frosted glass, overlay, 3D flip, horizontal or expandable.",
+	"keywords": [
+		"card",
+		"flip",
+		"glass",
+		"overlay",
+		"box"
+	],
+	"textdomain": "judela-content-blocks",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "classic",
+			"enum": [
+				"classic",
+				"glass",
+				"overlay",
+				"flip",
+				"horizontal",
+				"expandable"
+			]
+		},
+		"accent": {
+			"type": "string",
+			"default": "royal",
+			"enum": [
+				"royal",
+				"violet",
+				"ocean",
+				"sunset",
+				"mono"
+			]
+		},
+		"hover": {
+			"type": "string",
+			"default": "lift",
+			"enum": [
+				"lift",
+				"glow",
+				"zoom",
+				"none"
+			]
+		},
+		"icon": {
+			"type": "string",
+			"default": "sparkles"
+		},
+		"mediaId": {
+			"type": "number",
+			"default": 0
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"mediaAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"badge": {
+			"type": "string",
+			"default": ""
+		},
+		"kicker": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"titleTag": {
+			"type": "string",
+			"default": "h3",
+			"enum": [
+				"h2",
+				"h3",
+				"h4",
+				"p"
+			]
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"ctaText": {
+			"type": "string",
+			"default": ""
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"opensInNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"linkWholeCard": {
+			"type": "boolean",
+			"default": true
+		},
+		"backTitle": {
+			"type": "string",
+			"default": ""
+		},
+		"backText": {
+			"type": "string",
+			"default": ""
+		},
+		"moreLabel": {
+			"type": "string"
+		},
+		"moreText": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"color": {
+			"background": true,
+			"gradients": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"__experimentalBorder": {
+			"radius": true,
+			"color": true,
+			"width": true,
+			"style": true
+		},
+		"shadow": true,
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"dimensions": {
+			"minHeight": true
+		}
+	},
+	"variations": [
+		{
+			"name": "classic",
+			"title": "Classic card",
+			"description": "Image, title, text and button.",
+			"isDefault": true,
+			"attributes": {
+				"variant": "classic"
+			},
+			"isActive": [
+				"variant"
+			],
+			"scope": [
+				"inserter",
+				"transform"
+			]
+		},
+		{
+			"name": "glass",
+			"title": "Frosted glass card",
+			"description": "Blurred background and glowing border, ideal on dark backgrounds.",
+			"attributes": {
+				"variant": "glass"
+			},
+			"isActive": [
+				"variant"
+			],
+			"scope": [
+				"inserter",
+				"transform"
+			]
+		},
+		{
+			"name": "overlay",
+			"title": "Overlay card",
+			"description": "Text over the image with a gradient overlay.",
+			"attributes": {
+				"variant": "overlay"
+			},
+			"isActive": [
+				"variant"
+			],
+			"scope": [
+				"inserter",
+				"transform"
+			]
+		},
+		{
+			"name": "flip",
+			"title": "3D flip card",
+			"description": "The card flips on hover, keyboard focus or tap.",
+			"attributes": {
+				"variant": "flip"
+			},
+			"isActive": [
+				"variant"
+			],
+			"scope": [
+				"inserter",
+				"transform"
+			]
+		},
+		{
+			"name": "horizontal",
+			"title": "Horizontal card",
+			"description": "Image on the left, content on the right; stacks on mobile.",
+			"attributes": {
+				"variant": "horizontal"
+			},
+			"isActive": [
+				"variant"
+			],
+			"scope": [
+				"inserter",
+				"transform"
+			]
+		},
+		{
+			"name": "expandable",
+			"title": "Expandable card",
+			"description": "Secondary content collapsed, no JavaScript needed.",
+			"attributes": {
+				"variant": "expandable"
+			},
+			"isActive": [
+				"variant"
+			],
+			"scope": [
+				"inserter",
+				"transform"
+			]
+		}
+	],
+	"example": {
+		"attributes": {
+			"variant": "glass",
+			"kicker": "Missing Blocks",
+			"title": "Interactive Card",
+			"text": "Six variants, one block.",
+			"ctaText": "Discover"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [
+		"missing-blocks-common",
+		"file:./style-index.css"
+	],
+	"render": "file:./render.php"
+}

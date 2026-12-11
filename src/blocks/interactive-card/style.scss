@@ -1,0 +1,467 @@
+/**
+ * Interactive Card — styles front + éditeur.
+ * Toutes les valeurs passent par des variables CSS :
+ * un thème peut les surcharger.
+ */
+
+.mb-card {
+	--mb-card-radius: 20px;
+	--mb-card-pad: clamp(1.25rem, 3vw, 1.75rem);
+	--mb-card-bg: #fff;
+	--mb-card-fg: #0f172a;
+	--mb-card-muted: #4b5675;
+	--mb-card-line: #e3e8fb;
+	--mb-card-shadow: 0 1px 2px rgba(11, 20, 64, 0.06), 0 6px 20px -8px rgba(11, 20, 64, 0.12);
+	--mb-card-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-width: 0;
+	overflow: hidden;
+	border-radius: var(--mb-card-radius);
+	border: 1px solid var(--mb-card-line);
+	background: var(--mb-card-bg);
+	color: var(--mb-card-fg);
+	box-shadow: var(--mb-card-shadow);
+	transition:
+		transform 0.4s var(--mb-card-ease),
+		box-shadow 0.4s var(--mb-card-ease),
+		border-color 0.4s;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+/* Accents : voir assets/css/common.css (handle missing-blocks-common). */
+
+/* ---------- Éléments ---------- */
+.mb-card__media {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 16 / 10;
+	background: var(--mb-accent-grad);
+}
+
+.mb-card__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.7s var(--mb-card-ease);
+}
+
+.mb-card__body {
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.55rem;
+	padding: var(--mb-card-pad);
+}
+
+.mb-card__badge {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	z-index: 2;
+	padding: 0.22rem 0.65rem;
+	border-radius: 999px;
+	background: var(--mb-accent-grad);
+	color: #fff;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.mb-card__icon {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	margin-bottom: 0.35rem;
+	border-radius: 14px;
+	background: var(--mb-accent-grad);
+	color: #fff;
+	box-shadow: 0 10px 24px -10px var(--mb-accent);
+
+	svg {
+		width: 24px;
+		height: 24px;
+	}
+}
+
+.mb-card__kicker {
+	margin: 0;
+	color: var(--mb-accent);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.mb-card .mb-card__title {
+	margin: 0;
+	color: inherit;
+	font-size: 1.2em;
+	font-weight: 750;
+	line-height: 1.2;
+	letter-spacing: -0.015em;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+.mb-card .mb-card__text {
+	margin: 0;
+	color: var(--mb-card-muted);
+	font-size: 0.94em;
+	line-height: 1.6;
+}
+
+.mb-card__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: auto;
+	padding-top: 0.6rem;
+	color: var(--mb-accent);
+	font-size: 0.92em;
+	font-weight: 700;
+	text-decoration: none;
+
+	svg {
+		width: 1.05em;
+		height: 1.05em;
+		transition: transform 0.3s var(--mb-card-ease);
+	}
+
+	&:hover svg,
+	&:focus-visible svg {
+		transform: translateX(4px);
+	}
+}
+
+/* Lien étiré sur toute la carte (le texte reste sélectionnable au-dessus) */
+.mb-card.is-linked {
+	cursor: pointer;
+
+	.mb-card__link::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	&:focus-within {
+		outline: 2px solid var(--mb-accent);
+		outline-offset: 3px;
+	}
+
+	.mb-card__link:focus-visible {
+		outline: none;
+	}
+}
+
+/* ---------- Survol ---------- */
+.mb-card.mb-hover--lift:hover,
+.mb-card.mb-hover--lift:focus-within {
+	transform: translateY(-6px);
+	box-shadow: 0 26px 50px -22px rgba(11, 20, 64, 0.35);
+}
+
+.mb-card.mb-hover--glow:hover,
+.mb-card.mb-hover--glow:focus-within {
+	border-color: transparent;
+	box-shadow:
+		0 0 0 1px var(--mb-accent),
+		0 22px 60px -18px var(--mb-accent);
+}
+
+.mb-card.mb-hover--zoom:hover .mb-card__img,
+.mb-card.mb-hover--zoom:focus-within .mb-card__img,
+.mb-card.mb-hover--lift:hover .mb-card__img {
+	transform: scale(1.06);
+}
+
+/* ---------- Variante : verre dépoli ---------- */
+.mb-card--glass {
+	--mb-card-fg: #fff;
+	--mb-card-muted: rgba(255, 255, 255, 0.74);
+	--mb-card-line: rgba(255, 255, 255, 0.16);
+	--mb-card-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.5);
+
+	isolation: isolate;
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+	-webkit-backdrop-filter: blur(16px) saturate(150%);
+	backdrop-filter: blur(16px) saturate(150%);
+
+	&::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		top: -40%;
+		right: -30%;
+		width: 80%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: var(--mb-accent-grad);
+		filter: blur(50px);
+		opacity: 0.45;
+		transition: opacity 0.4s, transform 0.6s var(--mb-card-ease);
+	}
+
+	&:hover::before {
+		opacity: 0.7;
+		transform: translate(-10%, 10%);
+	}
+
+	.mb-card__kicker,
+	.mb-card__cta {
+		color: #fff;
+	}
+
+	.mb-card__media {
+		margin: 0.6rem 0.6rem 0;
+		border-radius: calc(var(--mb-card-radius) - 6px);
+	}
+}
+
+/* ---------- Variante : overlay ---------- */
+.mb-card--overlay {
+	--mb-card-fg: #fff;
+	--mb-card-muted: rgba(255, 255, 255, 0.82);
+
+	min-height: 360px;
+	justify-content: flex-end;
+	border: 0;
+	background: var(--mb-accent-grad);
+
+	.mb-card__media {
+		position: absolute;
+		inset: 0;
+		aspect-ratio: auto;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(180deg, rgba(11, 20, 64, 0) 25%, rgba(11, 20, 64, 0.88) 100%);
+		}
+	}
+
+	.mb-card__body {
+		flex: 0 0 auto;
+		z-index: 1;
+	}
+
+	.mb-card__kicker,
+	.mb-card__cta {
+		color: #fff;
+	}
+
+	.mb-card__text {
+		max-height: 0;
+		opacity: 0;
+		overflow: hidden;
+		transition: max-height 0.5s var(--mb-card-ease), opacity 0.4s;
+	}
+
+	&:hover .mb-card__text,
+	&:focus-within .mb-card__text {
+		max-height: 12em;
+		opacity: 1;
+	}
+}
+
+@media (hover: none) {
+
+	.mb-card--overlay .mb-card__text {
+		max-height: none;
+		opacity: 1;
+	}
+}
+
+/* ---------- Variante : horizontale ---------- */
+
+/* Image à gauche ; passe au-dessus automatiquement quand la carte
+   devient étroite (motif « sidebar » en flex-wrap : aucune media query,
+   s'adapte à la colonne). */
+.mb-card--horizontal.has-media {
+	flex-direction: row;
+	flex-wrap: wrap;
+
+	.mb-card__media {
+		flex: 1 1 220px;
+		aspect-ratio: auto;
+		min-height: 220px;
+	}
+
+	.mb-card__body {
+		flex: 999 1 280px;
+	}
+}
+
+/* ---------- Variante : dépliable ---------- */
+.mb-card__more {
+	width: 100%;
+	margin-top: 0.25rem;
+	border-top: 1px solid var(--mb-card-line);
+	padding-top: 0.7rem;
+
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		color: var(--mb-accent);
+		font-size: 0.9em;
+		font-weight: 700;
+		cursor: pointer;
+		list-style: none;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::after {
+			content: "";
+			width: 0.55em;
+			height: 0.55em;
+			border-right: 2px solid currentcolor;
+			border-bottom: 2px solid currentcolor;
+			transform: rotate(45deg) translateY(-2px);
+			transition: transform 0.3s var(--mb-card-ease);
+		}
+	}
+
+	&[open] summary::after {
+		transform: rotate(-135deg) translateY(-2px);
+	}
+
+	p {
+		margin: 0.6rem 0 0;
+		color: var(--mb-card-muted);
+		font-size: 0.92em;
+		line-height: 1.6;
+	}
+}
+
+/* ---------- Variante : flip 3D ---------- */
+.mb-card--flip {
+	overflow: visible;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	perspective: 1200px;
+
+	&.mb-hover--lift:hover,
+	&.mb-hover--lift:focus-within {
+		transform: none;
+		box-shadow: none;
+	}
+}
+
+.mb-card__flip {
+	position: relative;
+	display: grid;
+	flex: 1 1 auto;
+	min-height: 300px;
+	border-radius: var(--mb-card-radius);
+	transform-style: preserve-3d;
+	transition: transform 0.8s var(--mb-card-ease);
+	outline: none;
+
+	&:focus-visible {
+		box-shadow: 0 0 0 3px var(--mb-accent);
+	}
+}
+
+.mb-card__face {
+	grid-area: 1 / 1;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: var(--mb-card-radius);
+	border: 1px solid var(--mb-card-line);
+	background: var(--mb-card-bg);
+	box-shadow: var(--mb-card-shadow);
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+
+.mb-card__face--back {
+	--mb-card-fg: #fff;
+	--mb-card-muted: rgba(255, 255, 255, 0.85);
+
+	justify-content: center;
+	border: 0;
+	background: var(--mb-accent-grad);
+	color: #fff;
+	transform: rotateY(180deg);
+
+	.mb-card__cta {
+		margin-top: 0.4rem;
+		color: #fff;
+	}
+}
+
+.mb-card__hint {
+	position: absolute;
+	right: var(--mb-card-pad);
+	bottom: var(--mb-card-pad);
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--mb-card-line);
+	color: var(--mb-accent);
+	font-size: 0.95rem;
+}
+
+.mb-card--flip:hover .mb-card__flip,
+.mb-card--flip:focus-within .mb-card__flip,
+.mb-card--flip.is-flipped .mb-card__flip {
+	transform: rotateY(180deg);
+}
+
+/* Animations réduites : fondu au lieu de la rotation */
+@media (prefers-reduced-motion: reduce) {
+
+	.mb-card,
+	.mb-card__img,
+	.mb-card__flip {
+		transition: none;
+	}
+
+	.mb-card--flip .mb-card__flip,
+	.mb-card--flip:hover .mb-card__flip,
+	.mb-card--flip:focus-within .mb-card__flip {
+		transform: none;
+	}
+
+	.mb-card__face {
+		-webkit-backface-visibility: visible;
+		backface-visibility: visible;
+		transition: opacity 0.2s;
+	}
+
+	.mb-card__face--back {
+		transform: none;
+		opacity: 0;
+	}
+
+	.mb-card--flip:hover .mb-card__face--back,
+	.mb-card--flip:focus-within .mb-card__face--back {
+		opacity: 1;
+	}
+}

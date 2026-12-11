@@ -1,0 +1,295 @@
+/**
+ * Bannière d'appel à l'action — styles front + éditeur.
+ *
+ * Fonds : dégradé et sombre (texte blanc), doux et clair (texte foncé).
+ * Les boutons natifs sans couleur personnalisée sont adaptés au fond
+ * (.has-background / .has-text-color : choix de l'utilisateur, jamais écrasés).
+ */
+
+.mb-cta {
+	--mb-cta-ink: #0f172a;
+	--mb-cta-muted: #475569;
+	--mb-cta-radius: 28px;
+
+	position: relative;
+	box-sizing: border-box;
+	padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+	overflow: hidden;
+	border-radius: var(--mb-cta-radius);
+	color: var(--mb-cta-ink);
+	isolation: isolate;
+
+	&.alignfull {
+		border-radius: 0;
+	}
+
+	/* Fonds */
+
+	// Dégradés propres à la bannière, plus profonds que les jetons communs :
+	// texte blanc lisible (contraste AA ≥ 4,5:1) sur toute la largeur.
+	&.mb-cta--gradient {
+		--mb-cta-ink: #fff;
+		--mb-cta-muted: rgb(255 255 255 / 92%);
+		--mb-cta-grad: linear-gradient(135deg, #2b4bee 0%, #5b3fe0 100%);
+
+		background: var(--mb-cta-grad);
+
+		&.mb-accent--violet {
+			--mb-cta-grad: linear-gradient(135deg, #5b21b6 0%, #9333ea 100%);
+		}
+
+		&.mb-accent--ocean {
+			--mb-cta-grad: linear-gradient(135deg, #1d4ed8 0%, #0e7490 100%);
+		}
+
+		&.mb-accent--sunset {
+			--mb-cta-grad: linear-gradient(135deg, #c2410c 0%, #be185d 100%);
+		}
+
+		&.mb-accent--mono {
+			--mb-cta-grad: linear-gradient(135deg, #0f172a 0%, #475569 100%);
+		}
+	}
+
+	&.mb-cta--dark {
+		--mb-cta-ink: #fff;
+		--mb-cta-muted: #cbd5e1;
+
+		background: #0b1230;
+	}
+
+	&.mb-cta--soft {
+		background: var(--mb-accent-soft);
+	}
+
+	&.mb-cta--light {
+		border: 1px solid color-mix(in srgb, var(--mb-accent) 22%, #e2e8f0);
+		background: #fff;
+	}
+
+	/* Halos lumineux (décor CSS, sans image) */
+
+	&.has-decor::before,
+	&.has-decor::after {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		border-radius: 50%;
+		filter: blur(60px);
+		pointer-events: none;
+	}
+
+	&.has-decor::before {
+		top: -30%;
+		right: -10%;
+		width: 55%;
+		aspect-ratio: 1;
+		background: color-mix(in srgb, var(--mb-accent) 55%, transparent);
+	}
+
+	&.has-decor::after {
+		bottom: -40%;
+		left: -10%;
+		width: 45%;
+		aspect-ratio: 1;
+		background: color-mix(in srgb, #22d3ee 35%, transparent);
+	}
+
+	// Dégradé : halos blancs discrets, sans teinte ajoutée (pas de mélange terne).
+	&.mb-cta--gradient.has-decor::before {
+		background: rgb(255 255 255 / 12%);
+	}
+
+	&.mb-cta--gradient.has-decor::after {
+		background: rgb(255 255 255 / 6%);
+	}
+
+	&.mb-cta--dark.has-decor::after {
+		background: color-mix(in srgb, #22d3ee 22%, transparent);
+	}
+
+	&.mb-cta--soft.has-decor::before,
+	&.mb-cta--light.has-decor::before {
+		background: color-mix(in srgb, var(--mb-accent) 16%, transparent);
+	}
+
+	&.mb-cta--soft.has-decor::after,
+	&.mb-cta--light.has-decor::after {
+		background: color-mix(in srgb, #22d3ee 12%, transparent);
+	}
+}
+
+/* Mises en page */
+
+.mb-cta__main {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.mb-cta--center .mb-cta__main {
+	align-items: center;
+	max-width: 46rem;
+	margin-inline: auto;
+	text-align: center;
+}
+
+.mb-cta--split .mb-cta__main {
+
+	@media (min-width: 782px) {
+		flex-direction: row;
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: center;
+		justify-content: space-between;
+
+		.mb-cta__body {
+			flex: 1 1 28rem;
+		}
+
+		.mb-cta__actions {
+			flex: 0 1 auto;
+			align-items: flex-end;
+			text-align: right;
+		}
+	}
+}
+
+.mb-cta--media {
+	display: grid;
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: center;
+
+	@media (min-width: 782px) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+		&.is-media-left .mb-cta__media {
+			order: -1;
+		}
+
+		.mb-cta__media {
+			order: 2;
+		}
+	}
+}
+
+.mb-cta__media {
+	min-width: 0;
+}
+
+.mb-cta__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: calc(var(--mb-cta-radius) * 0.6);
+	box-shadow: 0 24px 48px -24px rgb(15 23 42 / 45%);
+}
+
+/* Textes */
+
+.mb-cta__body {
+	min-width: 0;
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+}
+
+.mb-cta__kicker {
+	display: inline-block;
+	margin: 0 0 0.75rem;
+	padding: 0.3rem 0.8rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--mb-accent) 12%, transparent);
+	color: color-mix(in srgb, var(--mb-accent) 78%, #000);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+
+	.mb-cta--gradient &,
+	.mb-cta--dark & {
+		background: rgb(255 255 255 / 14%);
+		color: #fff;
+	}
+}
+
+.mb-cta__title {
+	margin: 0 0 0.75rem;
+	color: inherit;
+	font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.mb-cta__text {
+	margin: 0;
+	color: var(--mb-cta-muted);
+	font-size: 1.125rem;
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+
+.mb-cta__actions {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	min-width: 0;
+
+	.mb-cta--center & {
+		align-items: center;
+	}
+
+	.wp-block-buttons {
+		margin: 0;
+	}
+
+	.mb-cta--center & .wp-block-buttons {
+		justify-content: center;
+	}
+
+	.mb-cta--split & .wp-block-buttons {
+
+		@media (min-width: 782px) {
+			justify-content: flex-end;
+		}
+	}
+}
+
+.mb-cta__note {
+	margin: 0;
+	color: var(--mb-cta-muted);
+	font-size: 0.875rem;
+}
+
+.mb-cta a:not(.wp-block-button__link) {
+	color: inherit;
+}
+
+/* Boutons natifs sur fond foncé (sans couleur choisie par l'utilisateur) */
+
+.mb-cta--gradient .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background) {
+	background: #fff;
+	color: color-mix(in srgb, var(--mb-accent) 80%, #000);
+}
+
+.mb-cta--gradient .wp-block-button.is-style-outline .wp-block-button__link:not(.has-background),
+.mb-cta--dark .wp-block-button.is-style-outline .wp-block-button__link:not(.has-background) {
+	border: 1.5px solid rgb(255 255 255 / 55%);
+	background: transparent;
+	color: #fff;
+
+	&:hover,
+	&:focus-visible {
+		background: rgb(255 255 255 / 12%);
+	}
+}
+
+.mb-cta--gradient .wp-block-button__link:focus-visible,
+.mb-cta--dark .wp-block-button__link:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}

@@ -1,0 +1,121 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "missing-blocks/before-after",
+	"version": "0.1.0",
+	"title": "Before / After",
+	"category": "missing-blocks",
+	"description": "Before / after image comparison with a horizontal or vertical slider, keyboard and touch friendly.",
+	"keywords": [
+		"before",
+		"after",
+		"comparison",
+		"image",
+		"slider",
+		"compare"
+	],
+	"textdomain": "judela-content-blocks",
+	"attributes": {
+		"beforeId": {
+			"type": "number",
+			"default": 0
+		},
+		"beforeUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"afterId": {
+			"type": "number",
+			"default": 0
+		},
+		"afterUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"afterAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeLabel": {
+			"type": "string"
+		},
+		"afterLabel": {
+			"type": "string"
+		},
+		"showLabels": {
+			"type": "boolean",
+			"default": true
+		},
+		"orientation": {
+			"type": "string",
+			"default": "horizontal",
+			"enum": [
+				"horizontal",
+				"vertical"
+			]
+		},
+		"start": {
+			"type": "number",
+			"default": 50
+		},
+		"ratio": {
+			"type": "string",
+			"default": "16/9",
+			"enum": [
+				"16/9",
+				"3/2",
+				"4/3",
+				"1/1",
+				"auto"
+			]
+		},
+		"handle": {
+			"type": "string",
+			"default": "circle",
+			"enum": [
+				"circle",
+				"line"
+			]
+		},
+		"followPointer": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"html": false,
+		"interactivity": true,
+		"spacing": {
+			"margin": true
+		},
+		"__experimentalBorder": {
+			"radius": true,
+			"color": true,
+			"width": true,
+			"style": true
+		},
+		"shadow": true
+	},
+	"example": {
+		"attributes": {
+			"start": 45
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [
+		"missing-blocks-common",
+		"file:./style-index.css"
+	],
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

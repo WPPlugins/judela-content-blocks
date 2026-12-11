@@ -1,0 +1,28 @@
+// Dans l'éditeur, les questions sont des enveloppes de blocs dans la liste.
+.mb-faq__list > .wp-block {
+	max-width: none;
+	margin: 0;
+}
+
+.mb-faq__tools input[disabled] {
+	cursor: default;
+}
+
+.mb-faq__cat-badge {
+	flex: 0 0 auto;
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	background: var(--mb-accent-soft);
+	color: var(--mb-accent);
+	font-size: 0.72rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.mb-faq__item--editor .mb-faq__q {
+	cursor: text;
+}
+
+.mb-faq__item--editor .mb-faq__a {
+	animation: none;
+}

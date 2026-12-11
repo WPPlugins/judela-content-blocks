@@ -1,0 +1,16 @@
+.mb-toc .mb-toc__link {
+	cursor: default;
+}
+
+.mb-toc__empty {
+	margin: 0.75rem 0 0;
+	color: #4b5675;
+	font-size: 0.9rem;
+}
+
+.mb-toc-levels {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin-bottom: 16px;
+}

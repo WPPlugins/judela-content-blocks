@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "missing-blocks/lite-video",
+	"version": "0.3.0",
+	"title": "Lite Video",
+	"category": "missing-blocks",
+	"description": "YouTube or Vimeo video that loads nothing until the visitor clicks play: a local thumbnail instead of a heavy player, no third-party cookies before playback.",
+	"keywords": [ "video", "youtube", "vimeo", "embed", "lazy", "performance", "privacy" ],
+	"textdomain": "judela-content-blocks",
+	"attributes": {
+		"url": { "type": "string", "default": "" },
+		"title": { "type": "string", "default": "" },
+		"posterId": { "type": "number", "default": 0 },
+		"posterUrl": { "type": "string", "default": "" },
+		"ratio": { "type": "string", "default": "16/9", "enum": [ "16/9", "4/3", "1/1", "9/16", "21/9" ] },
+		"duration": { "type": "string", "default": "" },
+		"start": { "type": "number", "default": 0 },
+		"privacy": { "type": "boolean", "default": true },
+		"showTitle": { "type": "boolean", "default": true },
+		"playStyle": { "type": "string", "default": "circle", "enum": [ "circle", "pill" ] },
+		"accent": { "type": "string", "default": "royal", "enum": [ "royal", "violet", "ocean", "sunset", "mono" ] }
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"html": false,
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [ "missing-blocks-common", "file:./style-index.css" ],
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

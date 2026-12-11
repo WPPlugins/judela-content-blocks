@@ -1,0 +1,1 @@
+import{getContext as t,store as s}from"@wordpress/interactivity";s("missing-blocks/logos",{state:{get pausedAttr(){return t().paused?"true":"false"}},actions:{toggle(){const s=t();s.paused=!s.paused}}});

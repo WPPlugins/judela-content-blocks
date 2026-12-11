@@ -1,0 +1,19 @@
+/**
+ * Bannière d'appel à l'action — ajustements de l'éditeur.
+ */
+
+// Champs facultatifs vides : indication atténuée
+// (ils ne s'affichent pas sur le site).
+.mb-cta [data-rich-text-placeholder]::after {
+	opacity: 0.55;
+}
+
+// Le surtitre vide garde sa pastille, plus discrète.
+.mb-cta__kicker:has([data-rich-text-placeholder]) {
+	opacity: 0.7;
+}
+
+.mb-cta__media .components-placeholder {
+	min-height: 220px;
+	border-radius: 16px;
+}

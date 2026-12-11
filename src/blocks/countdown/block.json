@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "missing-blocks/countdown",
+	"version": "0.5.0",
+	"title": "Countdown",
+	"category": "missing-blocks",
+	"description": "Countdown to a date for an offer, a launch or an event: cards, solid or minimal style, then a message or nothing once it ends. Numbers are correct even without JavaScript.",
+	"keywords": [ "countdown", "timer", "deadline", "launch", "offer", "urgency", "event" ],
+	"textdomain": "judela-content-blocks",
+	"attributes": {
+		"endDate": { "type": "string", "default": "" },
+		"label": { "type": "string", "default": "" },
+		"variant": { "type": "string", "default": "cards", "enum": [ "cards", "solid", "minimal" ] },
+		"size": { "type": "string", "default": "medium", "enum": [ "small", "medium", "large" ] },
+		"accent": { "type": "string", "default": "royal", "enum": [ "royal", "violet", "ocean", "sunset", "mono" ] },
+		"textAlign": { "type": "string", "default": "center", "enum": [ "left", "center", "right" ] },
+		"showDays": { "type": "boolean", "default": true },
+		"showSeconds": { "type": "boolean", "default": true },
+		"unitLabels": { "type": "string", "default": "full", "enum": [ "full", "short", "none" ] },
+		"onExpire": { "type": "string", "default": "message", "enum": [ "message", "hide", "zero" ] },
+		"expiredMessage": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [ "wide" ],
+		"spacing": { "margin": true, "padding": true }
+	},
+	"example": {
+		"attributes": {
+			"endDate": "2030-01-01T00:00:00",
+			"label": "Offer ends in"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [ "missing-blocks-common", "file:./style-index.css" ],
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

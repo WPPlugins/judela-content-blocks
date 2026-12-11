@@ -1,0 +1,8 @@
+/**
+ * Encadré — ajustements de l'éditeur.
+ */
+
+// Le titre vide affiche le nom du type en indication : même style, atténué.
+.mb-callout__title [data-rich-text-placeholder]::after {
+	opacity: 0.65;
+}

@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "missing-blocks/callout",
+	"version": "0.5.0",
+	"title": "Callout",
+	"category": "missing-blocks",
+	"description": "Highlighted box for a tip, a warning, key takeaways or a note. Six types, four styles, any blocks inside, no JavaScript.",
+	"keywords": [ "notice", "alert", "tip", "warning", "info", "note", "takeaways", "box", "admonition" ],
+	"textdomain": "judela-content-blocks",
+	"attributes": {
+		"type": { "type": "string", "default": "info", "enum": [ "info", "tip", "success", "warning", "danger", "note" ] },
+		"variant": { "type": "string", "default": "soft", "enum": [ "soft", "outline", "solid", "minimal" ] },
+		"title": { "type": "string", "default": "" },
+		"showTitle": { "type": "boolean", "default": true },
+		"showIcon": { "type": "boolean", "default": true },
+		"icon": { "type": "string", "default": "" },
+		"accent": { "type": "string", "default": "royal", "enum": [ "royal", "violet", "ocean", "sunset", "mono" ] }
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [ "wide" ],
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"example": {
+		"attributes": { "type": "tip", "title": "Good to know" },
+		"innerBlocks": [
+			{ "name": "core/paragraph", "attributes": { "content": "Blocks only load their CSS on the pages that use them." } }
+		]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [ "missing-blocks-common", "file:./style-index.css" ],
+	"render": "file:./render.php"
+}

@@ -1,0 +1,32 @@
+{
+	"name": "judela-content-blocks",
+	"version": "0.5.0",
+	"description": "Judela Content Blocks — lightweight blocks for the block editor.",
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --webpack-copy-php --experimental-modules && npm run manifest",
+		"build:pro": "wp-scripts build --webpack-copy-php --experimental-modules --webpack-src-dir=../missing-blocks-pro/src --output-path=../missing-blocks-pro/build && npm run manifest:pro",
+		"manifest": "wp-scripts build-blocks-manifest --input=build/blocks --output=build/blocks-manifest.php",
+		"manifest:pro": "wp-scripts build-blocks-manifest --input=../missing-blocks-pro/build/blocks --output=../missing-blocks-pro/build/blocks-manifest.php",
+		"build:all": "npm run build && npm run build:pro",
+		"start": "wp-scripts start --webpack-copy-php --experimental-modules",
+		"start:pro": "wp-scripts start --webpack-copy-php --experimental-modules --webpack-src-dir=../missing-blocks-pro/src --output-path=../missing-blocks-pro/build",
+		"lint:js": "wp-scripts lint-js src ../missing-blocks-pro/src --config .eslintrc.js",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\" \"../missing-blocks-pro/src/**/*.scss\" --config .stylelintrc.js",
+		"lint": "npm run lint:js && npm run lint:css",
+		"plugin-zip": "wp-scripts plugin-zip"
+	},
+	"files": [
+		"missing-blocks.php",
+		"readme.txt",
+		"includes",
+		"assets",
+		"build",
+		"languages"
+	],
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0",
+		"typescript": "^5.9.3"
+	}
+}

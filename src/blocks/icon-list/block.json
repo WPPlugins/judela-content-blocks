@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "missing-blocks/icon-list",
+	"version": "0.3.0",
+	"title": "Icon List",
+	"category": "missing-blocks",
+	"description": "List with icons instead of bullets: benefits, what is included, pros and cons. One to three columns, no JavaScript.",
+	"keywords": [ "list", "checklist", "features", "benefits", "pros", "cons", "bullets" ],
+	"textdomain": "judela-content-blocks",
+	"attributes": {
+		"items": { "type": "array", "default": [], "items": { "type": "object" } },
+		"icon": { "type": "string", "default": "check" },
+		"variant": { "type": "string", "default": "soft", "enum": [ "plain", "soft", "solid" ] },
+		"columns": { "type": "number", "default": 1 },
+		"size": { "type": "string", "default": "m", "enum": [ "s", "m", "l" ] },
+		"dividers": { "type": "boolean", "default": false },
+		"accent": { "type": "string", "default": "royal", "enum": [ "royal", "violet", "ocean", "sunset", "mono" ] }
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"example": {
+		"attributes": {
+			"items": [
+				{ "text": "<strong>12 blocks</strong> ready to use", "icon": "" },
+				{ "text": "No page builder", "icon": "" },
+				{ "text": "Updates for one year", "icon": "" }
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [ "missing-blocks-common", "file:./style-index.css" ],
+	"render": "file:./render.php"
+}

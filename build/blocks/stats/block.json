@@ -1,0 +1,114 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "missing-blocks/stats",
+  "version": "0.3.0",
+  "title": "Stats Counter",
+  "category": "missing-blocks",
+  "description": "Key figures that count up when they come into view: prefix, suffix, icon and label. The final numbers are readable without JavaScript.",
+  "keywords": [
+    "counter",
+    "numbers",
+    "figures",
+    "statistics",
+    "kpi",
+    "facts"
+  ],
+  "textdomain": "judela-content-blocks",
+  "attributes": {
+    "items": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      }
+    },
+    "columns": {
+      "type": "number",
+      "default": 4
+    },
+    "variant": {
+      "type": "string",
+      "default": "plain",
+      "enum": [
+        "plain",
+        "cards",
+        "divided"
+      ]
+    },
+    "textAlign": {
+      "type": "string",
+      "default": "center",
+      "enum": [
+        "left",
+        "center"
+      ]
+    },
+    "gradientNumbers": {
+      "type": "boolean",
+      "default": true
+    },
+    "animate": {
+      "type": "boolean",
+      "default": true
+    },
+    "accent": {
+      "type": "string",
+      "default": "royal",
+      "enum": [
+        "royal",
+        "violet",
+        "ocean",
+        "sunset",
+        "mono"
+      ]
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "color": {
+      "background": true,
+      "gradients": true,
+      "text": false
+    }
+  },
+  "example": {
+    "attributes": {
+      "items": [
+        {
+          "value": "12",
+          "suffix": "",
+          "label": "blocks"
+        },
+        {
+          "value": "98",
+          "suffix": "%",
+          "label": "satisfaction"
+        },
+        {
+          "value": "2",
+          "suffix": " min",
+          "label": "to install"
+        }
+      ],
+      "columns": 3
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": [
+    "missing-blocks-common",
+    "file:./style-index.css"
+  ],
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

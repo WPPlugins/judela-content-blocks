@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "missing-blocks/table-of-contents",
+	"version": "0.3.0",
+	"title": "Table of Contents",
+	"category": "missing-blocks",
+	"description": "Automatic table of contents built from the page headings: numbered, collapsible, highlights the section being read. Works without JavaScript.",
+	"keywords": [ "toc", "summary", "contents", "headings", "anchor", "navigation" ],
+	"textdomain": "judela-content-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"title": { "type": "string" },
+		"levels": { "type": "array", "default": [ 2, 3 ], "items": { "type": "number" } },
+		"numbered": { "type": "boolean", "default": true },
+		"collapsible": { "type": "boolean", "default": true },
+		"startOpen": { "type": "boolean", "default": true },
+		"sticky": { "type": "boolean", "default": false },
+		"scrollSpy": { "type": "boolean", "default": true },
+		"accent": { "type": "string", "default": "royal", "enum": [ "royal", "violet", "ocean", "sunset", "mono" ] }
+	},
+	"supports": {
+		"align": [ "wide" ],
+		"anchor": true,
+		"html": false,
+		"multiple": false,
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [ "missing-blocks-common", "file:./style-index.css" ],
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
